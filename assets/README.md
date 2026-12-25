@@ -1,0 +1,1 @@
+Place the Pirate Radio banner image in this folder as pirate-ship-banner.png.
