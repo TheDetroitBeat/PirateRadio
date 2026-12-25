@@ -3,67 +3,120 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11110f">
+<meta name="theme-color" content="#17191a">
 <title>Pirate Radio</title>
 <style>
-:root{color-scheme:dark;--bg:#11110f;--panel:#1c1c19;--ink:#eee9dc;--muted:#9c998e;--accent:#d9a441;--line:#39372f}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#29251a 0,#11110f 55%);color:var(--ink);font:16px/1.5 Georgia,serif;min-height:100vh}
-main{width:min(760px,calc(100% - 36px));margin:0 auto;padding:52px 0 36px}
-.kicker{font:11px/1.4 ui-monospace,monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:clamp(48px,10vw,88px);line-height:.9;letter-spacing:-.065em;margin:14px 0 12px;font-weight:700}
-.sub{color:var(--muted);font-style:italic;margin:0 0 34px}
-.deck{border:1px solid var(--line);background:linear-gradient(145deg,#22221e,#171714);padding:26px;border-radius:5px;box-shadow:0 18px 60px #0008}
-.onair{display:flex;align-items:center;gap:10px;font:11px ui-monospace,monospace;letter-spacing:.18em;color:var(--accent);text-transform:uppercase}
-.dot{width:8px;height:8px;background:#c94c3b;border-radius:50%;box-shadow:0 0 12px #c94c3b}
-#track{font-size:25px;margin:22px 0 4px;overflow-wrap:anywhere}
-#status{font:12px ui-monospace,monospace;color:var(--muted);margin-bottom:22px}
-audio{width:100%;height:42px;accent-color:var(--accent)}
-.controls{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-button{background:transparent;border:1px solid #625a45;color:var(--ink);padding:10px 16px;font:12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-button.primary{background:var(--accent);border-color:var(--accent);color:#17130b}
-button:hover{filter:brightness(1.15)}
-.section{margin-top:38px}
-.section h2{font:11px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px}
-#playlist{list-style:none;padding:0;margin:0}
-#playlist li{border-bottom:1px solid #292823;padding:12px 2px;display:flex;justify-content:space-between;gap:14px;align-items:center}
-#playlist li button{border:0;padding:6px;color:var(--accent);text-align:left;text-transform:none;letter-spacing:0;font:16px Georgia,serif}
-#playlist li.active button{color:var(--accent)}
-.empty{color:var(--muted);font-style:italic}
-footer{margin-top:46px;color:#77746b;font:10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:520px){main{padding-top:38px}.deck{padding:19px}#track{font-size:21px}}
+:root{color-scheme:dark;--metal:#9ba0a0;--dark:#111415;--panel:#252a2b;--green:#9cff32;--green-dim:#426b22;--line:#50595a;--gold:#c6a56a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#e7e8e4;background:radial-gradient(ellipse at 50% 0,#354044 0,#171b1c 42%,#0b0d0e 100%);font:14px/1.45 Arial,sans-serif}
+main{width:min(760px,calc(100% - 28px));margin:0 auto;padding:38px 0 32px}
+.masthead{text-align:center;margin-bottom:24px}
+.kicker{font:10px ui-monospace,monospace;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+h1{font:900 clamp(42px,9vw,76px)/.92 Impact,'Arial Narrow',sans-serif;letter-spacing:.055em;margin:9px 0 8px;color:#e5e5df;text-shadow:2px 3px 0 #51595a,4px 5px 0 #080a0a}
+.sub{margin:0;color:#aeb4b1;font:italic 14px Georgia,serif}
+.player-shell{padding:7px;border:1px solid #737b7b;border-radius:8px;background:linear-gradient(135deg,#697273,#303738 24%,#151a1b 70%,#707878);box-shadow:0 18px 55px #0009,inset 0 1px #d0d5d2}
+.player-face{border:1px solid #090c0d;border-radius:4px;padding:16px;background:linear-gradient(180deg,#343b3c,#202627 24%,#151a1b);box-shadow:inset 0 1px 0 #8d9695}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;font:10px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#b7bfbb}
+.brand{font-weight:bold;color:#e2e4df;letter-spacing:.2em}.brand span{color:var(--green)}
+.power{display:flex;align-items:center;gap:7px;color:var(--green)}
+.dot{width:7px;height:7px;border-radius:50%;background:#8df52c;box-shadow:0 0 9px #8df52c}
+.display{min-height:105px;padding:12px 14px;border:2px solid #080b0b;border-radius:3px;background:linear-gradient(180deg,#09110a,#101b0d);box-shadow:inset 0 0 18px #000;color:var(--green);font-family:ui-monospace,Consolas,monospace;text-shadow:0 0 8px #76d62a}
+.display-label{font-size:9px;letter-spacing:.2em;color:#7cae50;text-transform:uppercase}
+#track{font-size:clamp(17px,4vw,24px);font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:5px 0 2px}
+#status{font-size:10px;color:#9acb72;letter-spacing:.06em}
+.meter-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;margin:13px 0}
+.equalizer{height:34px;display:flex;align-items:end;gap:3px;padding:0 2px}
+.equalizer i{display:block;flex:1;height:4px;max-width:12px;background:linear-gradient(to top,#3d8b17,#b1ff43);opacity:.85;border-radius:1px}
+.is-playing .equalizer i{animation:bounce .48s ease-in-out infinite alternate}
+.equalizer i:nth-child(3n){animation-delay:.14s}.equalizer i:nth-child(4n){animation-delay:.27s}.equalizer i:nth-child(5n){animation-delay:.08s}
+@keyframes bounce{from{height:5px}to{height:var(--h,28px)}}
+.clock{font:11px ui-monospace,monospace;color:#b5c2ae;white-space:nowrap}
+.seek-wrap{display:flex;align-items:center;gap:9px;font:10px ui-monospace,monospace;color:#aab2ad}
+input[type=range]{accent-color:var(--green);cursor:pointer}
+#seek{width:100%;height:5px}
+.transport{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:14px}
+button{cursor:pointer;color:#d9dedb;border:1px solid #0b0e0f;border-radius:3px;background:linear-gradient(#626b6b,#333a3b 48%,#252b2c);box-shadow:inset 0 1px #aab1ae,0 2px 2px #0009;padding:9px 12px;font:11px Arial,sans-serif;font-weight:bold;min-width:42px}
+button:hover{filter:brightness(1.2)}button:active{transform:translateY(1px);box-shadow:inset 0 2px 4px #000}
+button.main-control{min-width:58px;color:#15200d;background:linear-gradient(#c4ff76,#6caa2a 55%,#4d7b1e);box-shadow:inset 0 1px #efffdc,0 2px 2px #0009}
+button.active{color:var(--green);border-color:#628b36}
+#volume{width:76px}
+.playlist-window{margin-top:17px;border:1px solid #070a0a;background:#101515;box-shadow:inset 0 0 12px #000;padding:10px}
+.playlist-head{display:flex;justify-content:space-between;gap:10px;padding:0 3px 8px;border-bottom:1px solid #39413b;color:var(--green);font:10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+#playlist{list-style:none;margin:0;padding:4px 0 0;max-height:230px;overflow:auto}
+#playlist li{display:flex;align-items:center;gap:9px;padding:7px 5px;border-bottom:1px solid #202725;color:#aeb8b0;font:12px ui-monospace,monospace}
+#playlist li:before{content:'♪';color:#739c53}
+#playlist li button{all:unset;cursor:pointer;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;font:inherit}
+#playlist li.active{background:#1d2a18;color:var(--green);text-shadow:0 0 7px #70ba35}
+#playlist li.active:before{content:'▶';font-size:9px}
+#playlist li.active button{color:var(--green)}
+.empty{color:#7d8980!important;font-style:italic}
+.section-title{margin:24px 0 8px;color:#9ca7a1;font:10px ui-monospace,monospace;letter-spacing:.22em;text-transform:uppercase}
+footer{text-align:center;margin-top:27px;color:#737c77;font:9px ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+audio{display:none}
+@media(max-width:480px){main{padding-top:27px}.player-face{padding:11px}.transport{gap:5px}button{padding:9px 10px}.meter-row{margin:10px 0}}
 </style>
 </head>
 <body>
 <main>
+<header class="masthead">
 <div class="kicker">Independent audio transmission</div>
-<h1>PIRATE<br>RADIO</h1>
+<h1>PIRATE RADIO</h1>
 <p class="sub">No format. No schedule. Just press play.</p>
-<section class="deck" aria-label="Audio player">
-<div class="onair"><span class="dot"></span> Receiver ready</div>
-<div id="track">Nothing on the air. Yet.</div>
-<div id="status">Add recordings to the station playlist to get started.</div>
-<audio id="player" controls preload="metadata"></audio>
-<div class="controls">
-<button class="primary" id="shuffle">Shuffle &amp; play</button>
-<button id="next">Next transmission →</button>
+</header>
+<section class="player-shell" aria-label="Pirate Radio audio player">
+<div class="player-face" id="playerFace">
+<div class="topline"><div class="brand">PIRATE<span>RADIO</span> // 01</div><div class="power"><i class="dot"></i> ON AIR</div></div>
+<div class="display" aria-live="polite">
+<div class="display-label">Now receiving</div>
+<div id="track">NO TRANSMISSION LOADED</div>
+<div id="status">ADD AUDIO TO THE STATION PLAYLIST</div>
+</div>
+<div class="meter-row">
+<div class="equalizer" aria-hidden="true"><i style="--h:8px"></i><i style="--h:15px"></i><i style="--h:22px"></i><i style="--h:29px"></i><i style="--h:13px"></i><i style="--h:20px"></i><i style="--h:27px"></i><i style="--h:11px"></i><i style="--h:18px"></i><i style="--h:25px"></i><i style="--h:9px"></i><i style="--h:16px"></i><i style="--h:23px"></i><i style="--h:30px"></i><i style="--h:14px"></i><i style="--h:21px"></i><i style="--h:28px"></i><i style="--h:12px"></i><i style="--h:19px"></i><i style="--h:26px"></i><i style="--h:10px"></i><i style="--h:17px"></i><i style="--h:24px"></i><i style="--h:8px"></i></div>
+<div class="clock"><span id="elapsed">00:00</span> / <span id="duration">00:00</span></div>
+</div>
+<div class="seek-wrap"><span>00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek through recording"><span>END</span></div>
+<div class="transport">
+<button id="previous" title="Previous transmission">|◀</button>
+<button class="main-control" id="play" title="Play">▶</button>
+<button id="pause" title="Pause">Ⅱ</button>
+<button id="stop" title="Stop">■</button>
+<button id="next" title="Next transmission">▶|</button>
+<button id="shuffle" title="Shuffle transmissions">SHUFFLE</button>
+</div>
 </div>
 </section>
-<section class="section">
-<h2>Available transmissions</h2>
-<ul id="playlist"><li class="empty">The frequency is quiet for now.</li></ul>
-</section>
+<div class="playlist-window">
+<div class="playlist-head"><span>Playlist editor</span><span id="count">00 TRACKS</span></div>
+<ul id="playlist"><li class="empty">THE FREQUENCY IS QUIET FOR NOW.</li></ul>
+</div>
 <footer>Broadcasting from somewhere off the dial · Pirate Radio</footer>
+<audio id="player" preload="metadata"></audio>
 </main>
 <script>
-const player=document.getElementById('player'),list=document.getElementById('playlist'),track=document.getElementById('track'),status=document.getElementById('status');
-let shows=[],current=-1,order=[];
-function makeOrder(){order=shows.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}}
-function play(i){if(!shows.length)return;current=(i+shows.length)%shows.length;const item=shows[current];player.src=item.src;track.textContent=item.title||item.src.split('/').pop();status.textContent='Transmission '+(current+1)+' of '+shows.length;[...list.children].forEach((li,n)=>li.classList.toggle('active',n===current));player.play().catch(()=>{status.textContent='Press play to start this transmission.';});}
-function render(){list.innerHTML='';if(!shows.length){list.innerHTML='<li class="empty">The frequency is quiet for now.</li>';return;}shows.forEach((item,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=item.title||item.src.split('/').pop();b.addEventListener('click',()=>play(i));li.appendChild(b);list.appendChild(li);});}
-document.getElementById('shuffle').addEventListener('click',()=>{if(!shows.length)return;makeOrder();play(order[0]);});
-document.getElementById('next').addEventListener('click',()=>play(current<0?0:current+1));
-player.addEventListener('ended',()=>play(current+1));
-fetch('audio/playlist.json').then(r=>{if(!r.ok)throw Error('No playlist');return r.json();}).then(data=>{shows=Array.isArray(data)?data:(data.tracks||[]);render();if(shows.length){track.textContent='Ready when you are.';status.textContent=shows.length+' transmission'+(shows.length===1?'':'s')+' available';}}).catch(()=>render());
+const player=document.getElementById('player'),list=document.getElementById('playlist'),track=document.getElementById('track'),status=document.getElementById('status'),face=document.getElementById('playerFace');
+let shows=[],current=-1,order=[],position=0,shuffleOn=false;
+const pad=n=>String(Math.floor(n||0)).padStart(2,'0');
+function clock(t){return pad(t/60)+':'+pad(t%60);}
+function makeOrder(){order=shows.map((_,i)=>i);for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}position=0;}
+function syncList(){[...list.children].forEach((li,n)=>li.classList.toggle('active',n===current));}
+function play(i){if(!shows.length)return;current=(i+shows.length)%shows.length;if(!shuffleOn){order=shows.map((_,n)=>n);position=current;}else{position=order.indexOf(current);if(position<0){order.push(current);position=order.length-1;}}
+const item=shows[current];player.src=item.src;track.textContent=(item.title||item.src.split('/').pop()).toUpperCase();status.textContent='TRANSMISSION '+String(current+1).padStart(2,'0')+' OF '+String(shows.length).padStart(2,'0');syncList();player.play().catch(()=>{status.textContent='PRESS PLAY TO BEGIN RECEIVING';});}
+function render(){list.innerHTML='';document.getElementById('count').textContent=String(shows.length).padStart(2,'0')+' TRACKS';if(!shows.length){list.innerHTML='<li class="empty">THE FREQUENCY IS QUIET FOR NOW.</li>';return;}shows.forEach((item,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=item.title||item.src.split('/').pop();b.addEventListener('click',()=>play(i));li.appendChild(b);list.appendChild(li);});}
+function next(){if(!shows.length)return;if(shuffleOn){if(position>=order.length-1)makeOrder();else position++;play(order[position]);}else play(current<0?0:current+1);}
+document.getElementById('play').addEventListener('click',()=>{if(current<0){play(0);}else player.play().catch(()=>{});});
+document.getElementById('pause').addEventListener('click',()=>player.pause());
+document.getElementById('stop').addEventListener('click',()=>{player.pause();player.currentTime=0;});
+document.getElementById('next').addEventListener('click',next);
+document.getElementById('previous').addEventListener('click',()=>{if(player.currentTime>3){player.currentTime=0;}else if(shuffleOn&&position>0){position--;play(order[position]);}else play(current<=0?0:current-1);});
+document.getElementById('shuffle').addEventListener('click',e=>{shuffleOn=!shuffleOn;e.currentTarget.classList.toggle('active',shuffleOn);if(shuffleOn){makeOrder();if(shows.length)play(order[0]);}else{order=shows.map((_,i)=>i);position=current<0?0:current;}});
+player.addEventListener('play',()=>face.classList.add('is-playing'));
+player.addEventListener('pause',()=>face.classList.remove('is-playing'));
+player.addEventListener('ended',next);
+player.addEventListener('timeupdate',()=>{const d=player.duration||0;document.getElementById('elapsed').textContent=clock(player.currentTime);document.getElementById('duration').textContent=clock(d);document.getElementById('seek').value=d?player.currentTime/d*1000:0;});
+player.addEventListener('loadedmetadata',()=>{document.getElementById('duration').textContent=clock(player.duration);});
+document.getElementById('seek').addEventListener('input',e=>{if(player.duration)player.currentTime=Number(e.target.value)/1000*player.duration;});
+fetch('audio/playlist.json').then(r=>{if(!r.ok)throw Error('No playlist');return r.json();}).then(data=>{shows=Array.isArray(data)?data:(data.tracks||[]);render();if(shows.length){track.textContent='READY WHEN YOU ARE';status.textContent=shows.length+' TRANSMISSION'+(shows.length===1?'':'S')+' AVAILABLE';}}).catch(()=>render());
 </script>
 </body>
 </html>
