@@ -11,6 +11,7 @@
 body{margin:0;min-height:100vh;color:#e7e8e4;background:radial-gradient(ellipse at 50% 0,#354044 0,#171b1c 42%,#0b0d0e 100%);font:14px/1.45 Arial,sans-serif}
 main{width:min(760px,calc(100% - 28px));margin:0 auto;padding:38px 0 32px}
 .masthead{text-align:center;margin-bottom:24px}
+.ship-banner{display:block;width:min(100%,720px);max-height:330px;object-fit:contain;margin:0 auto 12px;filter:drop-shadow(0 12px 18px #000b)}
 .kicker{font:10px ui-monospace,monospace;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
 h1{font:900 clamp(42px,9vw,76px)/.92 Impact,'Arial Narrow',sans-serif;letter-spacing:.055em;margin:9px 0 8px;color:#e5e5df;text-shadow:2px 3px 0 #51595a,4px 5px 0 #080a0a}
 .sub{margin:0;color:#aeb4b1;font:italic 14px Georgia,serif}
@@ -58,7 +59,7 @@ audio{display:none}
 </head>
 <body>
 <main>
-<header class="masthead">
+<header class="masthead">\n<img class="ship-banner" src="assets/pirate-ship-banner.png" alt="Pirate ship sailing through dark seas">
 <div class="kicker">Independent audio transmission</div>
 <h1>PIRATE RADIO</h1>
 <p class="sub">No format. No schedule. Just press play.</p>
