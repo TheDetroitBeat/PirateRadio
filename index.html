@@ -39,20 +39,21 @@ button.main-control{min-width:58px;color:#15200d;background:linear-gradient(#f05
 button.active{color:#ff7378;border-color:#a72a34}
 #volume{width:76px}
 
-/* Simple exposed transmitter controls */
-.transport{display:flex;align-items:flex-end;justify-content:center;gap:17px;flex-wrap:wrap;margin-top:19px;padding:8px 2px 2px;border:0;border-radius:0;background:none;box-shadow:none}
-.transport button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;width:48px;min-width:48px;height:69px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:transparent;font-size:0;overflow:visible}
-.transport button:before{content:"";display:block;width:9px;height:35px;margin-top:3px;border:1px solid #080b0b;border-radius:8px;background:linear-gradient(90deg,#626a69 0%,#d9dcd6 35%,#858d8a 68%,#343a39 100%);box-shadow:inset 0 1px 1px #fff9,0 2px 3px #000;transform:rotate(-19deg);transform-origin:50% 90%;transition:transform .13s,filter .13s}
+/* Vintage analog radio dial controls */
+.transport{display:flex;align-items:flex-start;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:18px;padding:10px 2px 3px;border:0;background:none;box-shadow:none}
+.transport button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;width:58px;min-width:58px;height:76px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:transparent;font-size:0;overflow:visible}
+.transport button:before{content:"";display:block;width:43px;height:43px;margin:0;border:1px solid #090d0d;border-radius:50%;background:repeating-conic-gradient(from 0deg,#737b79 0deg 3deg,#343b3a 3deg 6deg,#8b9390 6deg 8deg);box-shadow:0 3px 5px #000b,inset 0 1px 2px #d8ddda;transition:transform .16s ease,filter .16s ease}
 .transport button:after{content:attr(title);display:block;color:#aeb8b3;font:8px ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.transport button:hover{filter:brightness(1.25)}
-.transport button:active:before{transform:rotate(19deg) translateY(2px)}
-.transport button.main-control{align-items:center;width:58px;min-width:58px;height:74px;margin:0 3px}
-.transport button.main-control:before{content:"▶";display:flex;align-items:center;justify-content:center;width:43px;height:43px;margin:0;border:2px solid #4b0a10;border-radius:50%;background:radial-gradient(circle at 32% 25%,#ff9295,#d72e38 48%,#780e18 100%);box-shadow:inset 0 2px 3px #ffd0d0a8,0 3px 5px #000;color:#39070b;font:16px Arial,sans-serif;text-shadow:0 1px #ffb0b0;transform:none}
+.transport button:hover:before{filter:brightness(1.25)}
+.transport button:active:before{transform:rotate(24deg) scale(.96)}
+.transport button.main-control{width:64px;min-width:64px;height:78px;margin:0 2px}
+.transport button.main-control:before{content:"";width:49px;height:49px;border:2px solid #4b0a10;border-radius:50%;background:repeating-conic-gradient(from 0deg,#e85b62 0deg 3deg,#9d1722 3deg 6deg,#f0787d 6deg 8deg);box-shadow:0 3px 6px #000c,inset 0 2px 3px #ffc2c4;outline:1px solid #6c151d;outline-offset:2px}
 .transport button.main-control:after{color:#ff777c;font-weight:bold}
-.transport button.active:before{filter:drop-shadow(0 0 5px #e34a50);background:linear-gradient(90deg,#a51e29,#ff8589 38%,#a51e29)}
+.transport button.main-control:active:before{transform:rotate(24deg) scale(.96)}
+.transport button.active:before{filter:brightness(1.35) drop-shadow(0 0 5px #e34a50)}
 .transport button.active:after{color:#ff777c}
 .transport button:focus-visible{outline:1px dashed #e34a50;outline-offset:4px}
-@media(max-width:480px){.transport{gap:9px}.transport button{width:40px;min-width:40px}.transport button.main-control{width:52px;min-width:52px}}
+@media(max-width:480px){.transport{gap:7px}.transport button{width:48px;min-width:48px}.transport button.main-control{width:56px;min-width:56px}}
 .playlist-window{margin-top:17px;border:1px solid #070a0a;background:#101515;box-shadow:inset 0 0 12px #000;padding:10px}
 .playlist-head{display:flex;justify-content:space-between;gap:10px;padding:0 3px 8px;border-bottom:1px solid #39413b;color:#ed656b;font:10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
 #playlist{list-style:none;margin:0;padding:4px 0 0;max-height:230px;overflow:auto}
