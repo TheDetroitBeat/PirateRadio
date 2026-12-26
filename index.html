@@ -42,11 +42,11 @@ button.active{color:#ff7378;border-color:#a72a34}
 /* Hand-drawn transport icons based on IMG_1311: no housings or button boxes */
 .transport{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:18px;padding:8px 2px 4px;border:0;background:none;box-shadow:none}
 .transport button{position:relative;display:flex;align-items:center;justify-content:center;width:54px;min-width:54px;height:58px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#080909;overflow:visible;cursor:pointer}
-.transport button svg{display:block;width:54px;height:54px;overflow:visible;filter:drop-shadow(5px 6px 0 rgba(157,161,159,.8));transition:transform .12s ease,filter .12s ease}
-.transport button:hover svg{transform:translateY(-2px);filter:drop-shadow(6px 7px 0 rgba(157,161,159,.9))}
-.transport button:active svg{transform:translate(2px,2px);filter:drop-shadow(2px 3px 0 rgba(157,161,159,.7))}
+.transport button svg{display:block;width:54px;height:54px;overflow:visible;filter:drop-shadow(5px 6px 0 rgba(126,24,32,.9));transition:transform .12s ease,filter .12s ease}
+.transport button:hover svg{transform:translateY(-2px);filter:drop-shadow(6px 7px 0 rgba(160,30,40,.95))}
+.transport button:active svg{transform:translate(2px,2px);filter:drop-shadow(2px 3px 0 rgba(126,24,32,.8))}
 .transport button:focus-visible{outline:1px dashed #e34a50;outline-offset:5px}
-.transport button.active svg{filter:drop-shadow(5px 6px 0 rgba(157,161,159,.8)) drop-shadow(0 0 5px rgba(227,74,80,.55))}
+.transport button.active svg{filter:drop-shadow(5px 6px 0 rgba(126,24,32,.9)) drop-shadow(0 0 5px rgba(227,74,80,.55))}
 @media(max-width:480px){.transport{gap:14px}.transport button{width:46px;min-width:46px;height:50px}.transport button svg{width:47px;height:47px}}
 .playlist-window{margin-top:17px;border:1px solid #070a0a;background:#101515;box-shadow:inset 0 0 12px #000;padding:10px}
 .playlist-head{display:flex;justify-content:space-between;gap:10px;padding:0 3px 8px;border-bottom:1px solid #39413b;color:#ed656b;font:10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
@@ -88,11 +88,11 @@ audio{display:none}
 </div>
 <div class="seek-wrap"><span>00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek through recording"><span>END</span></div>
 <div class="transport">
-<button id="previous" title="Previous transmission" aria-label="Previous transmission"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 8 Q14 3 18 10 L19 54 Q13 61 9 53 Z M54 9 Q59 5 56 15 L34 31 L56 50 Q59 60 52 56 L25 34 Q21 30 26 26 Z" fill="#090b0b" stroke="#050606" stroke-width="5" stroke-linejoin="round"/></svg></button>
-<button class="main-control" id="play" title="Play" aria-label="Play"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 7 Q17 3 22 10 L55 29 Q62 33 54 39 L20 58 Q10 61 10 51 Z" fill="#4ee56d" stroke="#080909" stroke-width="8" stroke-linejoin="round"/></svg></button>
+<button id="previous" title="Previous transmission" aria-label="Previous transmission"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 9 Q15 6 17 12 L17 52 Q13 57 10 53 Z M53 9 Q57 7 54 13 L25 32 L54 51 Q57 57 52 55 L19 34 Q16 32 19 29 Z" fill="#e34a50" stroke="#090b0b" stroke-width="4" stroke-linejoin="round"/></svg></button>
+<button class="main-control" id="play" title="Play" aria-label="Play"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 7 Q17 3 22 10 L55 29 Q62 33 54 39 L20 58 Q10 61 10 51 Z" fill="#e34a50" stroke="#080909" stroke-width="8" stroke-linejoin="round"/></svg></button>
 <button id="pause" title="Pause" aria-label="Pause"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 7 Q21 4 23 13 L24 52 Q19 61 13 54 Z M39 8 Q46 4 48 13 L49 52 Q43 61 38 53 Z" fill="#080a0a" stroke="#050606" stroke-width="4" stroke-linejoin="round"/></svg></button>
 <button id="stop" title="Stop" aria-label="Stop"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M13 11 Q19 5 27 10 L51 14 Q59 18 54 26 L51 50 Q48 58 39 55 L13 52 Q6 48 10 39 Z" fill="#090b0b" stroke="#050606" stroke-width="6" stroke-linejoin="round"/></svg></button>
-<button id="next" title="Next transmission" aria-label="Next transmission"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 9 Q5 3 13 8 L39 29 Q43 32 39 36 L13 56 Q5 60 9 51 L28 32 Z M46 9 Q53 4 54 12 L55 52 Q50 60 45 53 Z" fill="#090b0b" stroke="#050606" stroke-width="4" stroke-linejoin="round"/></svg></button>
+<button id="next" title="Next transmission" aria-label="Next transmission"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M11 10 Q7 6 14 8 L45 32 L14 56 Q7 59 11 52 L39 32 Z M48 9 Q53 6 54 13 L54 51 Q50 58 47 53 Z" fill="#e34a50" stroke="#090b0b" stroke-width="4" stroke-linejoin="round"/></svg></button>
 <button id="shuffle" title="Shuffle transmissions" aria-label="Shuffle transmissions"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 16 Q17 12 25 22 L43 43 Q49 50 56 45 M47 37 L57 45 L48 54 M8 48 Q17 51 25 41 L42 21 Q48 14 56 19 M47 11 L57 19 L48 27" fill="none" stroke="#080a0a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 </div>
