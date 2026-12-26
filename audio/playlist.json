@@ -1,3 +1,8 @@
 {
-  "tracks": []
+  "tracks": [
+    {
+      "title": "The Curse of Nagana",
+      "src": "audio/02%2032-xx-xx%20The%20Curse%20of%20Nagana.mp3"
+    }
+  ]
 }
