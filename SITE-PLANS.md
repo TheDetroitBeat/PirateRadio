@@ -28,3 +28,8 @@ Create a dedicated Android APK for Amazon Fire TV that brings the Pirate Radio s
 
 ### Status
 **Idea approved; not built yet.** Keep this as a future project. Do not change the existing website/player just to prepare for the TV app unless a specific technical need is identified.
+
+## Possible recurring transmissions
+
+### 69 Second Movie Review
+A loose, irreverent movie review inspired by Dave Portnoy's One Bite pizza reviews. Aim for 69 seconds, but don't treat the time limit as a rule. Reviews can run long when there's more to say. The joke is that we call it a 69-second review and almost never actually stick to 69 seconds.
