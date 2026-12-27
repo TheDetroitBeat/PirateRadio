@@ -53,7 +53,9 @@ button.active{color:#ff7378;border-color:#a72a34}
 #playlist{list-style:none;margin:0;padding:4px 0 0;max-height:230px;overflow:auto}
 #playlist li{display:flex;align-items:center;gap:9px;padding:7px 5px;border-bottom:1px solid #202725;color:#aeb8b0;font:12px ui-monospace,monospace}
 #playlist li:before{content:'♪';color:#b84a50}
-#playlist li button{all:unset;cursor:pointer;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;font:inherit}
+#playlist li .track-select{all:unset;cursor:pointer;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;font:inherit}
+#playlist li .track-share{all:unset;cursor:pointer;flex:0 0 auto;padding:3px 5px;color:#e34a50;font:10px ui-monospace,monospace;letter-spacing:.06em;white-space:nowrap}
+#playlist li .track-share:hover{color:#ff8589;text-shadow:0 0 7px #b51e2a}
 #playlist li.active{background:#310d12;color:#ff777c;text-shadow:0 0 7px #b51e2a}
 #playlist li.active:before{content:'▶';font-size:9px}
 #playlist li.active button{color:inherit}
@@ -126,7 +128,9 @@ function makeOrder(){order=shows.map((_,i)=>i);for(let i=order.length-1;i>0;i--)
 function syncList(){[...list.children].forEach((li,n)=>li.classList.toggle('active',n===current));}
 function play(i){if(!shows.length)return;current=(i+shows.length)%shows.length;if(!shuffleOn){order=shows.map((_,n)=>n);position=current;}else{position=order.indexOf(current);if(position<0){order.push(current);position=order.length-1;}}
 const item=shows[current];player.src=item.src;track.textContent=(item.title||item.src.split('/').pop()).toUpperCase();status.textContent='TRANSMISSION '+String(current+1).padStart(2,'0')+' OF '+String(shows.length).padStart(2,'0');syncList();player.play().catch(()=>{status.textContent='PRESS PLAY TO BEGIN RECEIVING';});}
-function render(){list.innerHTML='';document.getElementById('count').textContent=String(shows.length).padStart(2,'0')+' TRACKS';if(!shows.length){list.innerHTML='<li class="empty">THE FREQUENCY IS QUIET FOR NOW.</li>';return;}shows.forEach((item,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.textContent=item.title||item.src.split('/').pop();b.addEventListener('click',()=>play(i));li.appendChild(b);list.appendChild(li);});}
+function transmissionUrl(item){const url=new URL(window.location.href);url.searchParams.set('track',item.src);return url.toString();}
+async function shareTransmission(item){const url=transmissionUrl(item),title=item.title||'Pirate Radio transmission',text='Listen to '+title+' on Pirate Radio 69';if(navigator.share){try{await navigator.share({title,text,url});return;}catch(e){if(e&&e.name==='AbortError')return;}}try{await navigator.clipboard.writeText(url);status.textContent='TRANSMISSION LINK COPIED';}catch(e){status.textContent='SHARING UNAVAILABLE IN THIS BROWSER';}}
+function render(){list.innerHTML='';document.getElementById('count').textContent=String(shows.length).padStart(2,'0')+' TRACKS';if(!shows.length){list.innerHTML='<li class="empty">THE FREQUENCY IS QUIET FOR NOW.</li>';return;}shows.forEach((item,i)=>{const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('button');b.className='track-select';b.textContent=item.title||item.src.split('/').pop();b.addEventListener('click',()=>play(i));s.className='track-share';s.type='button';s.textContent='↗ SHARE';s.setAttribute('aria-label','Share '+(item.title||'this transmission'));s.addEventListener('click',()=>shareTransmission(item));li.appendChild(b);li.appendChild(s);list.appendChild(li);});syncList();}
 function next(){if(!shows.length)return;if(shuffleOn){if(position>=order.length-1)makeOrder();else position++;play(order[position]);}else play(current<0?0:current+1);}
 document.getElementById('play').addEventListener('click',()=>{if(current<0){play(0);}else player.play().catch(()=>{});});
 document.getElementById('pause').addEventListener('click',()=>player.pause());
@@ -148,7 +152,7 @@ document.getElementById('shareX').href='https://twitter.com/intent/tweet?url='+s
 document.getElementById('shareThreads').href='https://www.threads.net/intent/post?text='+shareTitle+'%20'+shareUrl;
 document.getElementById('copyShare').addEventListener('click',async()=>{const b=document.getElementById('copyShare');try{await navigator.clipboard.writeText(window.location.href);b.textContent='LINK COPIED';}catch(e){b.textContent='COPY NOT AVAILABLE';}setTimeout(()=>b.textContent='COPY LINK',2200);});
 
-fetch('audio/playlist.json').then(r=>{if(!r.ok)throw Error('No playlist');return r.json();}).then(data=>{shows=Array.isArray(data)?data:(data.tracks||[]);render();if(shows.length){current=0;const first=shows[0];player.src=first.src;track.textContent=(first.title||first.src.split('/').pop()).toUpperCase();status.textContent='NEWEST TRANSMISSION · READY TO PLAY';syncList();}}).catch(()=>render());
+fetch('audio/playlist.json').then(r=>{if(!r.ok)throw Error('No playlist');return r.json();}).then(data=>{shows=Array.isArray(data)?data:(data.tracks||[]);render();if(shows.length){const requested=new URLSearchParams(window.location.search).get('track');const sharedIndex=requested?shows.findIndex(item=>item.src===requested):-1;current=sharedIndex>=0?sharedIndex:0;const selected=shows[current];player.src=selected.src;track.textContent=(selected.title||selected.src.split('/').pop()).toUpperCase();status.textContent=sharedIndex>=0?'SHARED TRANSMISSION · READY TO PLAY':'NEWEST TRANSMISSION · READY TO PLAY';syncList();}}).catch(()=>render());
 </script>
 </body>
 </html>
