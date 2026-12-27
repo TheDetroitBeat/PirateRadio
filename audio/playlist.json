@@ -1,6 +1,10 @@
 {
   "tracks": [
     {
+      "title": "Life",
+      "src": "audio/Life.m4a"
+    },
+    {
       "title": "06 06",
       "src": "audio/06%2006.mp3"
     },
